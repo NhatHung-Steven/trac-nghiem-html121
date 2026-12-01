@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm HTML — Tin học 12 (60 Câu)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    /* Subtle scrollbar for question grid */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-code font-bold text-sm shadow-sm shrink-0">
+          &lt;/&gt;
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Trắc Nghiệm HTML — Tin Học 12</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">60 câu hỏi có đáp án chuẩn &amp; giải thích chi tiết</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden md:flex bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="tablist" aria-label="Chế độ làm bài">
+          <button id="btnModePractice" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            Luyện tập
+          </button>
+          <button id="btnModeExam" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            Thi thử
+          </button>
+        </div>
+
+        <button id="btnToggleView" type="button" title="Chuyển chế độ xem từng câu hoặc danh sách" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span id="viewToggleLabel" class="hidden sm:inline">Xem tất cả</span>
+        </button>
+
+        <button id="btnShuffle" type="button" title="Xáo trộn thứ tự câu hỏi" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span class="hidden sm:inline">Trộn đề</span>
+        </button>
+
+        <button id="btnReset" type="button" title="Làm lại từ đầu" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="hidden sm:inline">Làm lại</span>
+        </button>
+
+        <button id="btnOpenDrawer" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>1–60</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Mode Bar -->
+    <div class="md:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-between gap-2 bg-slate-50/70">
+      <div class="flex bg-white p-0.5 rounded-lg border border-slate-200 flex-1">
+        <button id="btnModePracticeMobile" type="button" class="flex-1 py-1 rounded-md text-xs font-semibold transition-all">
+          Luyện tập (Xem ngay)
+        </button>
+        <button id="btnModeExamMobile" type="button" class="flex-1 py-1 rounded-md text-xs font-semibold transition-all">
+          Thi thử (Nộp bài)
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="h-1 bg-slate-100 w-full overflow-hidden">
+      <div id="topProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 lg:py-7">
+    <!-- Result Banner (shown after submitting exam or finishing all 60 in practice) -->
+    <section id="resultBanner" class="hidden mb-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 animate-fade-slide">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4">
+          <div id="resultBadge" class="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-100 flex flex-col items-center justify-center shrink-0">
+            <span id="resultScore10" class="text-xl font-extrabold text-indigo-700 leading-none">0.0</span>
+            <span class="text-[10px] font-semibold text-indigo-500 mt-1">ĐIỂM / 10</span>
+          </div>
+          <div>
+            <h2 id="resultHeadline" class="text-lg sm:text-xl font-bold text-slate-900">Kết quả bài làm</h2>
+            <p id="resultSubtext" class="text-sm text-slate-600 mt-0.5">Bạn đã hoàn thành bài trắc nghiệm HTML.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-3.5 py-2.5 text-center">
+            <div id="resCorrect" class="text-lg font-bold text-emerald-700">0</div>
+            <div class="text-[11px] font-medium text-emerald-600">Đúng</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5 text-center">
+            <div id="resWrong" class="text-lg font-bold text-rose-700">0</div>
+            <div class="text-[11px] font-medium text-rose-600">Sai</div>
+          </div>
+          <div class="bg-slate-100 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-center">
+            <div id="resUnanswered" class="text-lg font-bold text-slate-700">0</div>
+            <div class="text-[11px] font-medium text-slate-500">Chưa làm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
+        <button id="btnReviewWrong" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors">
+          Xem lại các câu sai
+        </button>
+        <button id="btnReviewAll" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+          Xem tất cả 60 câu
+        </button>
+        <button id="btnRetakeFromBanner" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors ml-auto">
+          Làm bài mới
+        </button>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left/Main Column: Question Card(s) -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+        <!-- Quick Stats & Filter Strip -->
+        <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+            <span class="font-semibold text-slate-700">
+              Đã làm: <span id="statAnswered" class="text-indigo-600 font-bold">0</span>/60
+            </span>
+            <span id="statCorrectWrap" class="font-semibold text-emerald-700">
+              Đúng: <span id="statCorrect" class="font-bold">0</span>
+            </span>
+            <span id="statWrongWrap" class="font-semibold text-rose-600">
+              Sai: <span id="statWrong" class="font-bold">0</span>
+            </span>
+            <span class="text-slate-500 flex items-center gap-1 font-code text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              <span id="timerDisplay">00:00</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="filterSelect" aria-label="Lọc câu hỏi" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Tất cả câu (60)</option>
+              <option value="unanswered">Chưa trả lời</option>
+              <option value="flagged">Đã đánh dấu</option>
+              <option value="wrong">Trả lời sai</option>
+              <option value="correct">Trả lời đúng</option>
+            </select>
+
+            <button id="btnSubmitExam" type="button" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition-colors">
+              Nộp bài
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Question Container OR List Container -->
+        <div id="quizContainer" class="space-y-4"></div>
+
+        <!-- Bottom Navigation (Single Question Mode) -->
+        <div id="singleNavBar" class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 flex items-center justify-between gap-3 shadow-xs">
+          <button id="btnPrev" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Câu trước
+          </button>
+
+          <div class="text-xs text-slate-500 hidden sm:flex items-center gap-2">
+            <span>Phím tắt:</span>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-code text-[11px]">A–D</kbd>
+            <span>chọn đáp án,</span>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-code text-[11px]">&larr; &rarr;</kbd>
+            <span>chuyển câu</span>
+          </div>
+
+          <button id="btnNext" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            Câu tiếp
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Grid Navigator (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-20">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Bảng câu hỏi (60)</h2>
+            <span id="sidebarModeTag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Luyện tập</span>
+          </div>
+
+          <div id="desktopGrid" class="grid grid-cols-6 gap-1.5 max-h-[55vh] overflow-y-auto custom-scroll pr-1"></div>
+
+          <!-- Legend -->
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đã chọn</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đánh dấu</div>
+          </div>
+
+          <button id="btnSidebarSubmit" type="button" class="mt-4 w-full py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-xs">
+            Nộp bài &amp; Chấm điểm
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile Question Navigator Drawer -->
+  <div id="mobileDrawerOverlay" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs hidden lg:hidden">
+    <div class="fixed inset-y-0 right-0 w-full max-w-xs bg-white shadow-xl flex flex-col">
+      <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-sm font-bold text-slate-900">Danh sách 60 câu hỏi</h2>
+        <button id="btnCloseDrawer" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobileGrid" class="p-4 grid grid-cols-5 gap-2 overflow-y-auto flex-1 custom-scroll"></div>
+      <div class="p-4 border-t border-slate-200 bg-slate-50">
+        <button id="btnDrawerSubmit" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+          Nộp bài &amp; Chấm điểm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-slide">
+      <h3 id="modalTitle" class="text-base font-bold text-slate-900">Xác nhận</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button id="modalCancel" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+          Hủy
+        </button>
+        <button id="modalConfirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-200"></div>
+
+  <script>
+    const ORIGINAL_QUESTIONS = [
+      {
+        id: 1,
+        question: "Thẻ HTML nào sau đây dùng để đặt tên tiêu đề cho bảng, thường được đặt ngay sau thẻ <table>?",
+        options: ["<caption>", "<label>", "<title>", "<header>"],
+        answer: 0,
+        explanation: "Thẻ <caption> dùng để khai báo tiêu đề cho bảng dữ liệu và luôn được đặt ngay bên trong, ngay sau thẻ mở <table>."
+      },
+      {
+        id: 2,
+        question: "Cho đoạn mã HTML: <p>Tin học 12 <em>rất <strong>hay</strong></em></p>. Khi hiển thị trên trình duyệt, cụm từ 'hay' sẽ có kiểu dáng như thế nào?",
+        options: ["Chỉ in đậm", "Vừa in nghiêng vừa in đậm", "Chữ bình thường không định dạng", "Chỉ in nghiêng"],
+        answer: 1,
+        explanation: "Từ 'hay' nằm lồng trong cả thẻ <em> (in nghiêng) và thẻ <strong> (in đậm) nên trình duyệt hiển thị vừa in nghiêng vừa in đậm."
+      },
+      {
+        id: 3,
+        question: "Thuộc tính nào của thẻ HTML được sử dụng trực tiếp để khai báo các mẫu định dạng CSS nội tuyến (inline style)?",
+        options: ["id", "style", "src", "class"],
+        answer: 1,
+        explanation: "Thuộc tính style cho phép viết trực tiếp các quy tắc CSS nội tuyến ngay trong thẻ mở HTML."
+      },
+      {
+        id: 4,
+        question: "Thẻ HTML nào sau đây là thẻ đơn được sử dụng để ngắt dòng (xuống dòng) ngay tại vị trí đặt thẻ?",
+        options: ["<hr>", "<div>", "<br>", "<p>"],
+        answer: 2,
+        explanation: "Thẻ <br> (line break) là thẻ đơn dùng để xuống dòng trực tiếp tại vị trí chèn thẻ."
+      },
+      {
+        id: 5,
+        question: "Cú pháp đúng để viết một dòng chú thích (comment) trong mã nguồn HTML là gì?",
+        options: ["/* Đây là chú thích */", "// Đây là chú thích", "<!-- Đây là chú thích -->", "# Đây là chú thích"],
+        answer: 2,
+        explanation: "Chú thích trong HTML bắt đầu bằng <!-- và kết thúc bằng -->; trình duyệt sẽ bỏ qua không hiển thị nội dung này."
+      },
+      {
+        id: 6,
+        question: "Nếu một trang web cần chèn hình ảnh minh họa bằng thẻ <img> có đường dẫn ảnh là 'images/logo.png', cú pháp chuẩn xác là gì?",
+        options: [
+          '<img url="images/logo.png"></img>',
+          '<image href="images/logo.png">',
+          '<img src="images/logo.png" alt="Logo trang web">',
+          '<pic link="images/logo.png">'
+        ],
+        answer: 2,
+        explanation: "Thẻ <img> là thẻ đơn, sử dụng thuộc tính src để chỉ đường dẫn ảnh và alt để mô tả thay thế khi ảnh không tải được."
+      },
+      {
+        id: 7,
+        question: "Để viết phương trình toán học a² + b² = c² đúng chuẩn, đoạn mã HTML nào sau đây là ĐÚNG?",
+        options: [
+          "a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>",
+          "a<sub>2</sub> + b<sub>2</sub> = c<sub>2</sub>",
+          "a^2 + b^2 = c^2",
+          "a<sup2> + b<sup2> = c<sup2>"
+        ],
+        answer: 0,
+        explanation: "Thẻ <sup> (superscript) dùng để tạo chỉ số trên (số mũ), còn <sub> dùng cho chỉ số dưới."
+      },
+      {
+        id: 8,
+        question: "Thẻ HTML nào sau đây đóng vai trò là thẻ chính để bắt đầu định nghĩa một bảng dữ liệu (Table)?",
+        options: ["<th>", "<tr>", "<td>", "<table>"],
+        answer: 3,
+        explanation: "Thẻ <table> bao bọc toàn bộ cấu trúc của một bảng dữ liệu trong HTML."
+      },
+      {
+        id: 9,
+        question: "Trong thuộc tính style của danh sách không thứ tự <ul>, giá trị list-style-type: square có tác dụng gì?",
+        options: [
+          "Đổi ký hiệu đầu dòng thành số la mã",
+          "Bỏ hoàn toàn ký hiệu đầu dòng",
+          "Đổi ký hiệu đầu dòng thành hình ô vuông tô đặc",
+          "Đổi ký hiệu đầu dòng thành hình tròn rỗng"
+        ],
+        answer: 2,
+        explanation: "Giá trị square đổi dấu đầu dòng của danh sách <ul> thành hình ô vuông tô đặc (circle là tròn rỗng, none là bỏ ký hiệu)."
+      },
+      {
+        id: 10,
+        question: "Đoạn mã HTML nào sau đây có cấu trúc chuẩn xác và đầy đủ nhất cho một trang web cơ bản?",
+        options: [
+          '<!DOCTYPE html><body><h1>Xin chào</h1></body><head><title>Trang web</title></head>',
+          '<head><title>Trang web</title></head><body><h1>Xin chào</h1></body></html>',
+          '<html><title>Trang web</title><body><h1>Xin chào</h1></body>',
+          '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Trang web</title></head><body><h1>Xin chào</h1></body></html>'
+        ],
+        answer: 3,
+        explanation: "Cấu trúc chuẩn HTML5 gồm <!DOCTYPE html>, phần tử gốc <html> chứa <head> (gồm meta, title) và <body> (chứa nội dung hiển thị)."
+      },
+      {
+        id: 11,
+        question: "Một học sinh muốn tạo bảng thời khóa biểu có ô 'Chào cờ' gộp từ cột 1 đến cột 5 của hàng thứ nhất. Cú pháp thẻ <td> nào sau đây là ĐÚNG?",
+        options: [
+          '<td span="5">Chào cờ</td>',
+          '<td merge="5">Chào cờ</td>',
+          '<td rowspan="5">Chào cờ</td>',
+          '<td colspan="5">Chào cờ</td>'
+        ],
+        answer: 3,
+        explanation: "Thuộc tính colspan (column span) dùng để gộp nhiều cột liên tiếp theo chiều ngang; gộp 5 cột dùng colspan=\"5\"."
+      },
+      {
+        id: 12,
+        question: "Thẻ HTML nào sau đây được sử dụng để tạo một danh sách không có thứ tự (Unordered List - các mục dùng ký hiệu đầu dòng như dấu chấm tròn, ô vuông)?",
+        options: ["<ul>", "<list>", "<dl>", "<ol>"],
+        answer: 0,
+        explanation: "Thẻ <ul> (Unordered List) tạo danh sách không thứ tự với các ký hiệu đầu dòng."
+      },
+      {
+        id: 13,
+        question: "Thẻ HTML nào sau đây dùng để nhấn mạnh nội dung văn bản bằng cách hiển thị chữ in đậm có ý nghĩa ngữ nghĩa cao trong HTML5?",
+        options: ["<sub>", "<mark>", "<em>", "<strong>"],
+        answer: 3,
+        explanation: "Thẻ <strong> nhấn mạnh tầm quan trọng ngữ nghĩa của văn bản và được trình duyệt hiển thị mặc định bằng chữ in đậm."
+      },
+      {
+        id: 14,
+        question: "Tệp tin mã nguồn HTML thường được lưu trữ với phần mở rộng tệp nào sau đây?",
+        options: [".css hoặc .js", ".png hoặc .jpg", ".html hoặc .htm", ".docx hoặc .txt"],
+        answer: 2,
+        explanation: "Tệp mã nguồn HTML có phần mở rộng chuẩn là .html hoặc .htm."
+      },
+      {
+        id: 15,
+        question: "Muốn danh sách có thứ tự <ol> bắt đầu đánh số từ giá trị 5 (tức mục đầu tiên là số 5), cú pháp nào sau đây đúng?",
+        options: ['<ol type="5">', '<ol begin="5">', '<ol start="5">', '<ol number="5">'],
+        answer: 2,
+        explanation: "Thuộc tính start của thẻ <ol> xác định giá trị bắt đầu đánh số của danh sách."
+      },
+      {
+        id: 16,
+        question: "Ký tự nào sau đây được sử dụng để bắt đầu một thẻ đóng (closing tag) trong ngôn ngữ HTML?",
+        options: ["Dấu chấm hỏi (?)", "Dấu thăng (#)", "Dấu gạch ngang (-)", "Dấu gạch chéo (/)"],
+        answer: 3,
+        explanation: "Thẻ đóng trong HTML luôn có dấu gạch chéo / ngay trước tên thẻ, ví dụ </p>, </div>."
+      },
+      {
+        id: 17,
+        question: "Để viết câu lệnh HTML hiển thị một đường kẻ ngang phân cách giữa hai đoạn văn bản, câu lệnh nào sau đây đúng chuẩn?",
+        options: [
+          "<p>Đoạn 1</p> </hr> <p>Đoạn 2</p>",
+          "<p>Đoạn 1</p> <hr> <p>Đoạn 2</p>",
+          "<p>Đoạn 1 <hr> Đoạn 2</hr></p>",
+          "<p>Đoạn 1</p> <line> <p>Đoạn 2</p>"
+        ],
+        answer: 1,
+        explanation: "Thẻ <hr> (horizontal rule) là thẻ đơn không cần thẻ đóng, đặt giữa hai thẻ <p> để tạo đường kẻ ngang phân cách."
+      },
+      {
+        id: 18,
+        question: "Trong HTML, điểm khác biệt cốt lõi giữa 'thẻ đơn' (void element) và 'thẻ cặp' là gì?",
+        options: [
+          "Thẻ đơn chỉ gồm thẻ mở và không có thẻ đóng tương ứng.",
+          "Thẻ đơn chỉ dùng được trong phần <head>.",
+          "Thẻ đơn không thể gán thuộc tính.",
+          "Thẻ đơn bắt buộc phải chứa nội dung văn bản bên trong."
+        ],
+        answer: 0,
+        explanation: "Thẻ đơn (như <br>, <hr>, <img>, <meta>) chỉ có thẻ mở, không có nội dung bên trong và không có thẻ đóng."
+      },
+      {
+        id: 19,
+        question: "Khi muốn định dạng gạch ngang nét chữ (hiển thị giá cũ bị xoá trong bán hàng online), người ta dùng thẻ HTML nào sau đây?",
+        options: ["<small>", "<mark>", "<del>", "<u>"],
+        answer: 2,
+        explanation: "Thẻ <del> (deleted text) thể hiện văn bản đã bị xóa bằng một đường gạch ngang xuyên qua chữ."
+      },
+      {
+        id: 20,
+        question: 'Thuộc tính rowspan="2" đặt trong thẻ <td> hoặc <th> có ý nghĩa gì?',
+        options: [
+          "Gộp ô đó kéo dài xuống 2 hàng liên tiếp theo chiều dọc",
+          "Gộp ô đó rộng ra 2 cột theo chiều ngang",
+          "Tạo ra 2 hàng mới trong bảng",
+          "Đặt khoảng cách giữa 2 hàng"
+        ],
+        answer: 0,
+        explanation: "Thuộc tính rowspan=\"2\" gộp ô đó kéo dài qua 2 hàng liên tiếp theo chiều dọc."
+      },
+      {
+        id: 21,
+        question: 'Dòng lệnh HTML <meta charset="utf-8"> nằm trong phần <head> có vai trò gì?',
+        options: [
+          "Thiết lập màu nền mặc định cho trang web.",
+          "Tự động kết nối trang web với máy chủ Google.",
+          "Đặt tên từ khóa tìm kiếm cho trang web.",
+          "Khai báo bảng mã hóa ký tự UTF-8 giúp trang web hiển thị đúng tiếng Việt có dấu."
+        ],
+        answer: 3,
+        explanation: "UTF-8 hỗ trợ đầy đủ ký tự Unicode, giúp trang web hiển thị chính xác tiếng Việt có dấu trên mọi trình duyệt."
+      },
+      {
+        id: 22,
+        question: "Thẻ HTML nào sau đây dùng để định dạng chỉ số dưới (ví dụ viết công thức hóa học H₂O)?",
+        options: ["<mark>", "<sup>", "<small>", "<sub>"],
+        answer: 3,
+        explanation: "Thẻ <sub> (subscript) dùng để hiển thị ký tự ở vị trí chỉ số dưới."
+      },
+      {
+        id: 23,
+        question: "Phân tích mối quan hệ lồng nhau giữa các thẻ trong đoạn mã <div><p>Chào <em>bạn</em></p></div>, khẳng định nào sau đây ĐÚNG?",
+        options: [
+          "Thẻ <p> là thẻ cha của thẻ <div>.",
+          "Thẻ <em> lồng bên trong thẻ <p>, và thẻ <p> lồng bên trong thẻ <div>.",
+          "Thẻ <div> và thẻ <em> là hai thẻ ngang hàng cùng cấp.",
+          "Thẻ <em> là thẻ gốc của toàn bộ cây HTML."
+        ],
+        answer: 1,
+        explanation: "Theo thứ tự mở-đóng, <div> là thẻ cha ngoài cùng, chứa <p>, và <p> chứa <em> bên trong."
+      },
+      {
+        id: 24,
+        question: "Thẻ HTML nào sau đây dùng để tạo ô dữ liệu thông thường trong hàng của bảng?",
+        options: ["<tr>", "<cell>", "<td>", "<th>"],
+        answer: 2,
+        explanation: "Thẻ <td> (table data) dùng để tạo ô dữ liệu thông thường nằm trong một hàng <tr>."
+      },
+      {
+        id: 25,
+        question: "Cho đoạn mã tạo bảng HTML bên dưới. Bảng trên gồm bao nhiêu hàng và bao nhiêu cột?",
+        code: '<table style="border: 1px solid black;">\n  <tr><th>Họ và tên</th><th>Điểm</th></tr>\n  <tr><td>Nguyễn Văn A</td><td>9.0</td></tr>\n</table>',
+        options: ["2 hàng và 3 cột", "2 hàng và 2 cột", "3 hàng và 2 cột", "1 hàng và 2 cột"],
+        answer: 1,
+        explanation: "Bảng có 2 thẻ <tr> (tương ứng 2 hàng) và mỗi hàng chứa 2 ô <th>/<td> (tương ứng 2 cột)."
+      },
+      {
+        id: 26,
+        question: "Xét đoạn mã HTML tạo bảng có gộp hàng bên dưới. Khi hiển thị, ô 'Môn học' sẽ chiếm bao nhiêu hàng?",
+        code: '<tr><td rowspan="2">Môn học</td><td>Lý thuyết</td></tr>\n<tr><td>Thực hành</td></tr>',
+        options: [
+          "Chiếm 2 hàng liên tiếp của cột đầu tiên",
+          "Chỉ chiếm 1 hàng duy nhất",
+          "Bị lỗi tràn bảng",
+          "Chiếm 2 cột trên cùng 1 hàng"
+        ],
+        answer: 0,
+        explanation: "Ô 'Môn học' có thuộc tính rowspan=\"2\" nên trải dài qua cả 2 hàng ở cột đầu tiên."
+      },
+      {
+        id: 27,
+        question: "Thẻ HTML nào sau đây được sử dụng để tạo một danh sách có thứ tự (Ordered List - các mục được đánh số 1, 2, 3... hoặc A, B, C...)?",
+        options: ["<ul>", "<li>", "<dl>", "<ol>"],
+        answer: 3,
+        explanation: "Thẻ <ol> (Ordered List) tạo danh sách có thứ tự được đánh số hoặc chữ cái."
+      },
+      {
+        id: 28,
+        question: "Thẻ HTML nào sau đây dùng để định dạng văn bản thành chữ in nghiêng?",
+        options: ["<em>", "<del>", "<strong>", "<u>"],
+        answer: 0,
+        explanation: "Thẻ <em> (emphasis) dùng để nhấn mạnh văn bản và trình duyệt hiển thị mặc định là chữ in nghiêng."
+      },
+      {
+        id: 29,
+        question: "Thuộc tính CSS nào trong style được sử dụng để căn lề cho đoạn văn bản (căn trái, căn giữa, căn phải, căn đều hai bên)?",
+        options: ["line-height", "text-align", "text-indent", "font-size"],
+        answer: 1,
+        explanation: "Thuộc tính text-align nhận các giá trị left, center, right, justify để căn lề văn bản."
+      },
+      {
+        id: 30,
+        question: 'Trong kỹ thuật thiết lập bảng HTML, thuộc tính colspan="3" đặt trong thẻ <td> có ý nghĩa gì?',
+        options: [
+          "Đặt chiều rộng ô bằng 3 pixel",
+          "Gộp ô đó rộng ra bằng 3 cột liên tiếp",
+          "Gộp ô đó dài xuống bằng 3 hàng liên tiếp",
+          "Chia ô đó thành 3 ô nhỏ"
+        ],
+        answer: 1,
+        explanation: "Thuộc tính colspan=\"3\" gộp ô hiện tại mở rộng sang ngang bằng 3 cột liên tiếp."
+      },
+      {
+        id: 31,
+        question: "Thẻ HTML nào sau đây dùng để định dạng chỉ số trên (ví dụ viết số mũ x²)?",
+        options: ["<del>", "<sup>", "<sub>", "<u>"],
+        answer: 1,
+        explanation: "Thẻ <sup> (superscript) đưa văn bản lên vị trí chỉ số trên (số mũ)."
+      },
+      {
+        id: 32,
+        question: "Muốn thay đổi kiểu đánh số của danh sách có thứ tự <ol> thành dạng chữ cái in hoa (A, B, C...), người ta dùng thuộc tính nào?",
+        options: ['start="A"', 'style="A"', 'format="A"', 'type="A"'],
+        answer: 3,
+        explanation: 'Thuộc tính type="A" trên thẻ <ol> chuyển kiểu đánh số sang chữ cái in hoa A, B, C...'
+      },
+      {
+        id: 33,
+        question: "Thẻ <mark> trong HTML5 được trình duyệt hiển thị với hiệu ứng mặc định nào sau đây?",
+        options: [
+          "Gạch ngang giữa dòng chữ",
+          "Chữ nhấp nháy liên tục",
+          "Tô màu nền đánh dấu (highlight) màu vàng cho chữ",
+          "Chữ biến thành màu đỏ"
+        ],
+        answer: 2,
+        explanation: "Thẻ <mark> mặc định tô nền màu vàng (giống bút dạ quang) để làm nổi bật đoạn chữ quan trọng."
+      },
+      {
+        id: 34,
+        question: "Thẻ HTML nào sau đây dùng để tạo một hàng (dòng) trong bảng?",
+        options: ["<row>", "<tr>", "<td>", "<th>"],
+        answer: 1,
+        explanation: "Thẻ <tr> (table row) dùng để khai báo từng hàng trong bảng HTML."
+      },
+      {
+        id: 35,
+        question: 'Đoạn mã HTML <p style="color: red; font-family: Arial;">Tin học 12</p> sẽ định dạng dòng chữ \'Tin học 12\' như thế nào?',
+        options: [
+          "Chữ gạch chân màu đỏ",
+          "Chữ in đậm màu đen",
+          "Chữ màu xanh và nền màu đỏ",
+          "Chữ màu đỏ và sử dụng phông chữ Arial"
+        ],
+        answer: 3,
+        explanation: "color: red đặt màu chữ thành màu đỏ, còn font-family: Arial chọn phông chữ Arial."
+      },
+      {
+        id: 36,
+        question: "Thẻ HTML nào sau đây dùng để đặt tên trang web hiển thị trên thanh tiêu đề hoặc thẻ (tab) của trình duyệt?",
+        options: ["<header>", "<h1>", "<meta>", "<title>"],
+        answer: 3,
+        explanation: "Thẻ <title> nằm trong <head> quyết định tiêu đề hiển thị trên tab của trình duyệt."
+      },
+      {
+        id: 37,
+        question: "Cho đoạn mã HTML tạo danh sách lồng nhau bên dưới. Cấu trúc danh sách trên sẽ hiển thị như thế nào?",
+        code: "<ol>\n  <li>Toán</li>\n  <li>Tin học\n    <ul>\n      <li>Lý thuyết</li>\n      <li>Thực hành</li>\n    </ul>\n  </li>\n</ol>",
+        options: [
+          "Danh sách chính được đánh số 1, 2; riêng mục 'Tin học' có danh sách con gồm 2 mục gạch đầu dòng.",
+          "Tất cả các mục 'Toán', 'Tin học', 'Lý thuyết', 'Thực hành' đều được đánh số từ 1 đến 4.",
+          "Tất cả các mục đều dùng ký hiệu đầu dòng hình tròn.",
+          "Bị lỗi cú pháp không hiển thị được."
+        ],
+        answer: 0,
+        explanation: "Danh sách ngoài là <ol> nên đánh số 1, 2; bên trong mục 'Tin học' lồng danh sách <ul> nên có 2 mục con dùng ký hiệu đầu dòng."
+      },
+      {
+        id: 38,
+        question: "Nhà khoa học nào được ghi nhận là người phát minh ra ngôn ngữ đánh dấu siêu văn bản HTML đầu tiên vào năm 1990?",
+        options: ["Alan Turing", "Steve Jobs", "Tim Berners-Lee", "Bill Gates"],
+        answer: 2,
+        explanation: "Tim Berners-Lee là nhà khoa học máy tính người Anh phát minh ra World Wide Web và ngôn ngữ HTML năm 1990 tại CERN."
+      },
+      {
+        id: 39,
+        question: "Để hiển thị công thức hóa học của Axit Sunfuric H₂SO₄ đúng chuẩn trên trang web, đoạn mã HTML nào sau đây là ĐÚNG?",
+        options: [
+          "H<sub>2</sub>SO<sub>4</sub>",
+          "H<sub2>SO<sub4>",
+          "H<sup>2</sup>SO<sup>4</sup>",
+          "H<down>2</down>SO<down>4</down>"
+        ],
+        answer: 0,
+        explanation: "Các chỉ số hóa học 2 và 4 đặt trong thẻ <sub> để hiển thị ở vị trí chỉ số dưới."
+      },
+      {
+        id: 40,
+        question: "Thẻ HTML nào sau đây được sử dụng phổ biến nhất để định dạng một đoạn văn bản (paragraph)?",
+        options: ["<p>", "<text>", "<div>", "<span>"],
+        answer: 0,
+        explanation: "Thẻ <p> (paragraph) là thẻ chuẩn dùng để định nghĩa một đoạn văn bản."
+      },
+      {
+        id: 41,
+        question: "Để tạo một 'danh sách mô tả' (Description List) gồm các cặp thuật ngữ và định nghĩa, người ta sử dụng bộ ba thẻ HTML nào sau đây?",
+        options: ["<dl>, <dt>, <dd>", "<table>, <tr>, <td>", "<ol>, <ul>, <li>", "<form>, <input>, <label>"],
+        answer: 0,
+        explanation: "<dl> là danh sách mô tả, <dt> là tên thuật ngữ (term), và <dd> là phần mô tả/định nghĩa (description)."
+      },
+      {
+        id: 42,
+        question: "Sự khác biệt về cách hiển thị giữa phần tử khối <div> và phần tử nội tuyến <span> trong HTML là gì?",
+        options: [
+          "Cả hai phần tử hoàn toàn giống nhau không có điểm khác biệt.",
+          "<div> bắt đầu trên một dòng mới và chiếm toàn bộ chiều rộng; <span> chỉ chiếm không gian vừa đủ nội dung trên cùng dòng.",
+          "<span> bắt đầu dòng mới; <div> không bắt đầu dòng mới.",
+          "<div> dùng định dạng chữ; <span> dùng tạo bảng."
+        ],
+        answer: 1,
+        explanation: "<div> là phần tử mức khối (block-level) luôn xuống dòng và chiếm hết chiều ngang, còn <span> là phần tử nội tuyến (inline) nằm trên cùng dòng."
+      },
+      {
+        id: 43,
+        question: "Trong thuộc tính style, khi muốn phân cách giữa nhiều quy định định dạng CSS khác nhau (ví dụ vừa đổi màu vừa đổi cỡ chữ), người ta dùng dấu gì?",
+        options: ["Dấu gạch nối (-)", "Dấu phẩy (,)", "Dấu hai chấm (:)", "Dấu chấm phẩy (;)"],
+        answer: 3,
+        explanation: "Trong CSS, dấu chấm phẩy (;) dùng để ngăn cách các cặp thuộc tính: giá trị."
+      },
+      {
+        id: 44,
+        question: "Khi soạn thảo tệp mã nguồn HTML, trình duyệt web xử lý phím Enter (xuống dòng) và nhiều khoảng trắng liên tiếp như thế nào?",
+        options: [
+          "Trình duyệt hiển thị chính xác từng khoảng trắng và lượt xuống dòng như trong phần mềm soạn thảo.",
+          "Trình duyệt gộp nhiều khoảng trắng liền nhau thành 1 khoảng trắng và không tự xuống dòng khi nhấn Enter.",
+          "Trình duyệt tự động chuyển tất cả văn bản thành in hoa.",
+          "Trình duyệt báo lỗi cú pháp và không hiển thị trang web."
+        ],
+        answer: 1,
+        explanation: "Trình duyệt tự động thu gọn các khoảng trắng và ký tự xuống dòng liên tiếp thành một dấu cách duy nhất; muốn xuống dòng cần dùng <br> hoặc <p>."
+      },
+      {
+        id: 45,
+        question: "Tại sao các chuẩn HTML5 hiện đại khuyến cáo KHÔNG nên sử dụng các thẻ định dạng cũ như <font>, <center>, <u>?",
+        options: [
+          "Vì trình duyệt web không còn khả năng đọc các thẻ đó.",
+          "Để tuân thủ nguyên tắc tách biệt giữa nội dung (HTML) và định dạng giao diện (CSS).",
+          "Vì các thẻ đó tốn quá nhiều dung lượng bộ nhớ.",
+          "Vì các thẻ đó gây ra lỗi bảo mật máy tính."
+        ],
+        answer: 1,
+        explanation: "HTML5 hướng tới tách biệt hoàn toàn cấu trúc/nội dung (HTML) với trình bày/giao diện (CSS) để dễ bảo trì và mở rộng."
+      },
+      {
+        id: 46,
+        question: 'Một học sinh viết câu lệnh HTML: <p style="color=red, font-size=20px">Nội dung</p> nhưng trình duyệt không nhận định dạng. Lỗi sai trong câu lệnh trên là gì?',
+        options: [
+          "Thiếu thẻ đóng </p>.",
+          "Viết sai tên thuộc tính style.",
+          "Không được đặt style trong thẻ <p>.",
+          "Dùng dấu '=' thay cho dấu ':' và dùng dấu ',' thay cho dấu ';'."
+        ],
+        answer: 3,
+        explanation: 'Cú pháp CSS đúng phải dùng dấu hai chấm (:) giữa tên và giá trị, dấu chấm phẩy (;) ngăn cách các thuộc tính: style="color: red; font-size: 20px;".'
+      },
+      {
+        id: 47,
+        question: "Cụm từ HTML là viết tắt của thuật ngữ tiếng Anh nào sau đây?",
+        options: [
+          "Hypertext Markup Language",
+          "Home Tool Markup Language",
+          "High Technology Modern Language",
+          "Hyperlink Text Management Language"
+        ],
+        answer: 0,
+        explanation: "HTML là viết tắt của Hypertext Markup Language (Ngôn ngữ đánh dấu siêu văn bản)."
+      },
+      {
+        id: 48,
+        question: "Để thiết lập đường viền cho bảng bằng thuộc tính style trong HTML5, cú pháp nào sau đây là ĐÚNG chuẩn?",
+        options: [
+          'style="line: 1px black;"',
+          'outline="1px solid black"',
+          'border="yes"',
+          'style="border: 1px solid black;"'
+        ],
+        answer: 3,
+        explanation: 'Thuộc tính CSS border gồm độ dày, kiểu nét và màu sắc, ví dụ style="border: 1px solid black;".'
+      },
+      {
+        id: 49,
+        question: "Thẻ HTML nào sau đây dùng để tạo ô tiêu đề cột/hàng trong bảng (mặc định trình duyệt hiển thị chữ in đậm và căn giữa ô)?",
+        options: ["<td>", "<tr>", "<th>", "<caption>"],
+        answer: 2,
+        explanation: "Thẻ <th> (table header) tạo ô tiêu đề trong bảng và mặc định được in đậm, căn giữa."
+      },
+      {
+        id: 50,
+        question: "Thẻ HTML nào sau đây dùng để khai báo từng mục thành phần (List Item) nằm bên trong danh sách <ol> hoặc <ul>?",
+        options: ["<dd>", "<item>", "<dt>", "<li>"],
+        answer: 3,
+        explanation: "Mỗi mục trong danh sách <ol> hoặc <ul> đều được khai báo bằng cặp thẻ <li>...</li>."
+      },
+      {
+        id: 51,
+        question: "Thẻ HTML nào sau đây chứa toàn bộ nội dung hiển thị trực tiếp cho người xem trên màn hình trình duyệt (văn bản, hình ảnh, bảng, liên kết)?",
+        options: ["<meta>", "<!DOCTYPE>", "<body>", "<head>"],
+        answer: 2,
+        explanation: "Phần thân <body> chứa toàn bộ nội dung hiển thị trực tiếp trong khung xem của trình duyệt."
+      },
+      {
+        id: 52,
+        question: "Trong HTML có tất cả bao nhiêu mức thẻ tiêu đề (heading) từ lớn nhất đến nhỏ nhất?",
+        options: [
+          "6 mức (từ <h1> đến <h6>)",
+          "3 mức (từ <h1> đến <h3>)",
+          "4 mức (từ <h1> đến <h4>)",
+          "5 mức (từ <h1> đến <h5>)"
+        ],
+        answer: 0,
+        explanation: "HTML cung cấp 6 cấp độ thẻ tiêu đề từ <h1> (lớn nhất, quan trọng nhất) đến <h6> (nhỏ nhất)."
+      },
+      {
+        id: 53,
+        question: "Thẻ HTML nào sau đây đóng vai trò là phần tử gốc (root element) chứa toàn bộ các phần tử khác trong tệp HTML?",
+        options: ["<title>", "<head>", "<body>", "<html>"],
+        answer: 3,
+        explanation: "Phần tử <html> là phần tử gốc bao bọc cả <head> và <body> trong một tài liệu HTML."
+      },
+      {
+        id: 54,
+        question: 'Đoạn mã HTML <p style="text-align: center; color: blue;">Chào mừng</p> sẽ hiển thị đoạn văn bản \'Chào mừng\' như thế nào?',
+        options: [
+          "Văn bản chữ màu đỏ và căn trái.",
+          "Văn bản chữ màu xanh lá và in đậm.",
+          "Văn bản chữ màu xanh dương và được căn giữa trang web.",
+          "Văn bản căn phải và có đường kẻ chân."
+        ],
+        answer: 2,
+        explanation: "text-align: center căn giữa văn bản, còn color: blue đổi màu chữ sang xanh dương."
+      },
+      {
+        id: 55,
+        question: "Ưu điểm nổi bật của các phần mềm soạn thảo mã nguồn chuyên nghiệp (như Notepad++, Sublime Text) so với phần mềm Notepad thông thường là gì?",
+        options: [
+          "Không cần lưu tệp tin vào đĩa cứng.",
+          "Tự động xuất bản trang web lên Internet mà không cần máy chủ.",
+          "Hỗ trợ tô màu cú pháp (Syntax Highlighting), tự động gợi ý mã và đánh số dòng lệnh.",
+          "Tự động sửa chữa mọi lỗi sai logic của người lập trình."
+        ],
+        answer: 2,
+        explanation: "Trình soạn thảo mã chuyên nghiệp hỗ trợ tô màu cú pháp, gợi ý tự động hoàn thành thẻ và đánh số dòng giúp lập trình nhanh và ít lỗi hơn."
+      },
+      {
+        id: 56,
+        question: "Một học sinh viết đoạn mã HTML bị lỗi: <p>Chào mừng bạn đến với <b>website của tôi</p></b>. Cách sửa nào sau đây là ĐÚNG quy tắc lồng thẻ?",
+        options: [
+          "Sửa thành: <p><b>Chào mừng bạn đến với p>website của tôi</b>",
+          "Sửa thành: <p>Chào mừng bạn đến với <b>website của tôi</b></p>",
+          "Sửa thành: <b><p>Chào mừng bạn đến với </b>website của tôi</p>",
+          "Giữ nguyên vì trình duyệt tự sửa được."
+        ],
+        answer: 1,
+        explanation: "Theo quy tắc lồng thẻ (mở sau đóng trước), thẻ <b> mở bên trong <p> nên phải đóng </b> trước khi đóng </p>."
+      },
+      {
+        id: 57,
+        question: "Dòng khai báo chuẩn đầu tiên của tệp HTML5 có cú pháp nào sau đây?",
+        options: ['<html version="5">', '<DOCTYPE=html>', '<!DOCTYPE html>', '<?xml version="1.0"?>'],
+        answer: 2,
+        explanation: "<!DOCTYPE html> là dòng khai báo chuẩn đầu tiên để trình duyệt nhận diện tài liệu sử dụng HTML5."
+      },
+      {
+        id: 58,
+        question: "Đoạn mã HTML nào sau đây tạo một bảng hoàn chỉnh có tiêu đề 'BẢNG ĐIỂM' và hàng tiêu đề cột gồm 'STT', 'Tên', 'Lớp'?",
+        options: [
+          "<caption table>BẢNG ĐIỂM</caption><tr><td>STT</td><td>Tên</td><td>Lớp</td></tr>",
+          "<table><caption>BẢNG ĐIỂM</caption><tr><th>STT</th><th>Tên</th><th>Lớp</th></tr></table>",
+          "<table><tr><caption>BẢNG ĐIỂM</caption></tr><tr><th>STT</th><th>Tên</th><th>Lớp</th></tr></table>",
+          "<table><title>BẢNG ĐIỂM</title><tr><td>STT</td><td>Tên</td><td>Lớp</td></tr></table>"
+        ],
+        answer: 1,
+        explanation: "Thẻ <caption> đặt ngay sau <table>, hàng tiêu đề đặt trong <tr> với các ô tiêu đề dùng thẻ <th>."
+      },
+      {
+        id: 59,
+        question: "Cho đoạn mã HTML định dạng bài thơ bên dưới. Trình duyệt sẽ hiển thị bài thơ này gồm mấy dòng văn bản hiển thị?",
+        code: "<h3>Tràng Giang</h3>\n<p>Sóng hồng dập dềnh điệp điệp xô<br>Con thuyền buông mái nước song song</p>",
+        options: [
+          "3 dòng (1 dòng tiêu đề h3 và 2 dòng thơ nhờ thẻ <br>)",
+          "2 dòng",
+          "1 dòng duy nhất",
+          "4 dòng"
+        ],
+        answer: 0,
+        explanation: "Tiêu đề <h3> chiếm 1 dòng riêng, đoạn <p> có 1 thẻ <br> tách thành 2 dòng thơ, tổng cộng hiển thị 3 dòng."
+      },
+      {
+        id: 60,
+        question: "Thẻ HTML nào sau đây dùng để bao bọc các thông tin mô tả trang web (như tiêu đề trang, bảng mã ký tự, khai báo CSS) mà không hiển thị trực tiếp trong vùng nội dung trình duyệt?",
+        options: ["<head>", "<p>", "<div>", "<body>"],
+        answer: 0,
+        explanation: "Thẻ <head> chứa siêu dữ liệu (metadata) như <title>, <meta>, liên kết CSS... không hiển thị trực tiếp trong vùng nội dung chính."
+      }
+    ];
+
+    const STORAGE_KEY = "html_tin12_quiz_state_v1";
+    const OPTION_LABELS = ["A", "B", "C", "D"];
+
+    let state = {
+      mode: "practice", // 'practice' | 'exam'
+      viewMode: "single", // 'single' | 'list'
+      filter: "all", // 'all' | 'unanswered' | 'flagged' | 'wrong' | 'correct'
+      order: ORIGINAL_QUESTIONS.map(q => q.id),
+      currentIndex: 0, // index within filtered list
+      answers: {}, // { [questionId]: optionIndex }
+      flags: {}, // { [questionId]: true }
+      submitted: false,
+      elapsedSeconds: 0
+    };
+
+    let timerInterval = null;
+    let pendingModalAction = null;
+
+    // --- Utilities ---
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => {
+        toast.classList.add("opacity-0");
+        toast.classList.remove("opacity-100");
+      }, 2200);
+    }
+
+    function openModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirm").textContent = confirmLabel;
+      pendingModalAction = onConfirm;
+      const overlay = document.getElementById("modalOverlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById("modalOverlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+      pendingModalAction = null;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.order) && parsed.order.length === ORIGINAL_QUESTIONS.length) {
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function getQuestionById(id) {
+      return ORIGINAL_QUESTIONS.find(q => q.id === id);
+    }
+
+    function getOrderedQuestions() {
+      return state.order.map(id => getQuestionById(id)).filter(Boolean);
+    }
+
+    function isRevealed(qId) {
+      if (state.submitted) return true;
+      if (state.mode === "practice" && state.answers[qId] !== undefined) return true;
+      return false;
+    }
+
+    function getFilteredQuestions() {
+      const all = getOrderedQuestions();
+      return all.filter(q => {
+        const ans = state.answers[q.id];
+        const revealed = isRevealed(q.id);
+        if (state.filter === "unanswered") return ans === undefined;
+        if (state.filter === "flagged") return !!state.flags[q.id];
+        if (state.filter === "wrong") return revealed && ans !== undefined && ans !== q.answer;
+        if (state.filter === "correct") return revealed && ans === q.answer;
+        return true;
+      });
+    }
+
+    function computeStats() {
+      let answered = 0, correct = 0, wrong = 0, flagged = 0;
+      for (const q of ORIGINAL_QUESTIONS) {
+        const ans = state.answers[q.id];
+        if (state.flags[q.id]) flagged++;
+        if (ans !== undefined) {
+          answered++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+      }
+      return { answered, correct, wrong, unanswered: ORIGINAL_QUESTIONS.length - answered, flagged };
+    }
+
+    // --- Timer ---
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.submitted) {
+          state.elapsedSeconds++;
+          const el = document.getElementById("timerDisplay");
+          if (el) el.textContent = formatTime(state.elapsedSeconds);
+          if (state.elapsedSeconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    // --- Rendering ---
+    function renderModeButtons() {
+      const pairs = [
+        [document.getElementById("btnModePractice"), document.getElementById("btnModeExam")],
+        [document.getElementById("btnModePracticeMobile"), document.getElementById("btnModeExamMobile")]
+      ];
+      pairs.forEach(([pBtn, eBtn]) => {
+        if (!pBtn || !eBtn) return;
+        if (state.mode === "practice") {
+          pBtn.className = pBtn.className.includes("flex-1")
+            ? "flex-1 py-1 rounded-md text-xs font-semibold transition-all bg-indigo-600 text-white shadow-xs"
+            : "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-xs";
+          eBtn.className = eBtn.className.includes("flex-1")
+            ? "flex-1 py-1 rounded-md text-xs font-semibold transition-all text-slate-600 hover:text-slate-900"
+            : "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+        } else {
+          eBtn.className = eBtn.className.includes("flex-1")
+            ? "flex-1 py-1 rounded-md text-xs font-semibold transition-all bg-indigo-600 text-white shadow-xs"
+            : "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-xs";
+          pBtn.className = pBtn.className.includes("flex-1")
+            ? "flex-1 py-1 rounded-md text-xs font-semibold transition-all text-slate-600 hover:text-slate-900"
+            : "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+        }
+      });
+
+      const tag = document.getElementById("sidebarModeTag");
+      if (tag) {
+        tag.textContent = state.mode === "practice" ? "Luyện tập" : (state.submitted ? "Đã nộp bài" : "Thi thử");
+        tag.className = state.mode === "practice"
+          ? "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700"
+          : (state.submitted
+              ? "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700"
+              : "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700");
+      }
+
+      const viewLabel = document.getElementById("viewToggleLabel");
+      if (viewLabel) {
+        viewLabel.textContent = state.viewMode === "single" ? "Xem tất cả" : "Xem từng câu";
+      }
+
+      const topSubmit = document.getElementById("btnSubmitExam");
+      const sideSubmit = document.getElementById("btnSidebarSubmit");
+      const drawerSubmit = document.getElementById("btnDrawerSubmit");
+      const showSubmit = !state.submitted;
+      if (topSubmit) {
+        topSubmit.classList.toggle("hidden", !(state.mode === "exam" && showSubmit));
+      }
+      if (sideSubmit) {
+        sideSubmit.textContent = state.submitted ? "Đã chấm điểm" : "Nộp bài & Chấm điểm";
+        sideSubmit.disabled = state.submitted;
+        sideSubmit.classList.toggle("opacity-50", state.submitted);
+        sideSubmit.classList.toggle("cursor-not-allowed", state.submitted);
+      }
+      if (drawerSubmit) {
+        drawerSubmit.textContent = state.submitted ? "Đã chấm điểm" : "Nộp bài & Chấm điểm";
+        drawerSubmit.disabled = state.submitted;
+      }
+    }
+
+    function renderStats() {
+      const stats = computeStats();
+      document.getElementById("statAnswered").textContent = stats.answered;
+      document.getElementById("topProgressBar").style.width = `${(stats.answered / ORIGINAL_QUESTIONS.length) * 100}%`;
+      document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+
+      const showLiveScore = state.mode === "practice" || state.submitted;
+      document.getElementById("statCorrectWrap").classList.toggle("hidden", !showLiveScore);
+      document.getElementById("statWrongWrap").classList.toggle("hidden", !showLiveScore);
+      if (showLiveScore) {
+        document.getElementById("statCorrect").textContent = stats.correct;
+        document.getElementById("statWrong").textContent = stats.wrong;
+      }
+
+      // Result banner
+      const banner = document.getElementById("resultBanner");
+      if (state.submitted) {
+        banner.classList.remove("hidden");
+        const score10 = ((stats.correct / ORIGINAL_QUESTIONS.length) * 10).toFixed(2);
+        const pct = Math.round((stats.correct / ORIGINAL_QUESTIONS.length) * 100);
+        document.getElementById("resultScore10").textContent = score10;
+        document.getElementById("resCorrect").textContent = stats.correct;
+        document.getElementById("resWrong").textContent = stats.wrong;
+        document.getElementById("resUnanswered").textContent = stats.unanswered;
+
+        let headline = "Hoàn thành bài làm!";
+        if (pct >= 90) headline = "Xuất sắc! Bạn nắm rất chắc kiến thức HTML.";
+        else if (pct >= 75) headline = "Làm tốt lắm! Kiến thức HTML của bạn khá vững.";
+        else if (pct >= 50) headline = "Khá ổn! Hãy xem lại các câu sai để củng cố nhé.";
+        else headline = "Cần ôn tập thêm! Xem kỹ giải thích từng câu bên dưới nhé.";
+
+        document.getElementById("resultHeadline").textContent = headline;
+        document.getElementById("resultSubtext").textContent =
+          `Đúng ${stats.correct}/${ORIGINAL_QUESTIONS.length} câu (${pct}%) • Thời gian làm bài: ${formatTime(state.elapsedSeconds)}.`;
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function buildQuestionCardHtml(q, displayNum) {
+      const selected = state.answers[q.id];
+      const revealed = isRevealed(q.id);
+      const flagged = !!state.flags[q.id];
+
+      let statusBadge = "";
+      if (revealed) {
+        if (selected === q.answer) {
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Chính xác</span>`;
+        } else if (selected !== undefined) {
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Chưa đúng</span>`;
+        } else {
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Bỏ trống</span>`;
+        }
+      }
+
+      const codeHtml = q.code
+        ? `<pre class="mt-3 p-3.5 rounded-xl bg-slate-900 text-slate-100 font-code text-xs sm:text-sm overflow-x-auto leading-relaxed border border-slate-800"><code>${escapeHtml(q.code)}</code></pre>`
+        : "";
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        const isSelected = selected === idx;
+        const isCorrectOpt = idx === q.answer;
+        let btnClasses = "border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800";
+        let badgeClasses = "bg-slate-100 text-slate-600 border-slate-200";
+        let iconHtml = "";
+
+        if (revealed) {
+          if (isCorrectOpt) {
+            btnClasses = "border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500/30";
+            badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+            iconHtml = `<svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          } else if (isSelected) {
+            btnClasses = "border-rose-400 bg-rose-50/80 text-rose-950 ring-1 ring-rose-400/30";
+            badgeClasses = "bg-rose-600 text-white border-rose-600";
+            iconHtml = `<svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+          } else {
+            btnClasses = "border-slate-200 bg-slate-50/50 text-slate-500 opacity-75";
+            badgeClasses = "bg-slate-100 text-slate-400 border-slate-200";
+          }
+        } else if (isSelected) {
+          btnClasses = "border-indigo-600 bg-indigo-50/70 text-indigo-950 ring-1 ring-indigo-600/30";
+          badgeClasses = "bg-indigo-600 text-white border-indigo-600";
+        }
+
+        const isCodeLike = opt.includes("<") || opt.includes("=") || opt.includes(";");
+        const optTextClass = isCodeLike ? "font-code text-xs sm:text-sm" : "text-sm sm:text-[15px]";
+
+        return `
+          <button
+            type="button"
+            data-action="select-option"
+            data-qid="${q.id}"
+            data-opt="${idx}"
+            ${state.submitted ? "disabled" : ""}
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3 ${btnClasses} ${state.submitted ? "cursor-default" : "cursor-pointer"}"
+          >
+            <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeClasses}">
+              ${OPTION_LABELS[idx]}
+            </span>
+            <span class="flex-1 leading-relaxed break-words ${optTextClass}">${escapeHtml(opt)}</span>
+            ${iconHtml}
+          </button>
+        `;
+      }).join("");
+
+      const explanationHtml = revealed
+        ? `
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/90 animate-fade-slide">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-indigo-700 mb-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Đáp án đúng: ${OPTION_LABELS[q.answer]}
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(q.explanation)}</p>
+          </div>
+        `
+        : "";
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 animate-fade-slide" id="q-card-${q.id}">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">
+                Câu ${displayNum} / ${ORIGINAL_QUESTIONS.length}
+              </span>
+              ${q.id !== displayNum ? `<span class="text-[11px] text-slate-400 font-medium">(Gốc #${q.id})</span>` : ""}
+              ${statusBadge}
+            </div>
+
+            <button
+              type="button"
+              data-action="toggle-flag"
+              data-qid="${q.id}"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${flagged ? "bg-amber-50 text-amber-700 border-amber-300" : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"}"
+            >
+              <svg class="w-3.5 h-3.5 ${flagged ? "fill-amber-400 text-amber-500" : ""}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              <span>${flagged ? "Đã đánh dấu" : "Đánh dấu"}</span>
+            </button>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+            ${escapeHtml(q.question)}
+          </h3>
+          ${codeHtml}
+
+          <div class="mt-4 space-y-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+        </article>
+      `;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      const navBar = document.getElementById("singleNavBar");
+      const filtered = getFilteredQuestions();
+      const ordered = getOrderedQuestions();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-slate-600 font-medium">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
+            <button type="button" data-action="clear-filter" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+              Hiển thị tất cả 60 câu
+            </button>
+          </div>
+        `;
+        navBar.classList.add("hidden");
+        return;
+      }
+
+      if (state.currentIndex >= filtered.length) {
+        state.currentIndex = filtered.length - 1;
+      }
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      if (state.viewMode === "single") {
+        navBar.classList.remove("hidden");
+        const q = filtered[state.currentIndex];
+        const displayNum = ordered.findIndex(item => item.id === q.id) + 1;
+        container.innerHTML = buildQuestionCardHtml(q, displayNum);
+
+        document.getElementById("btnPrev").disabled = state.currentIndex === 0;
+        document.getElementById("btnNext").disabled = state.currentIndex === filtered.length - 1;
+      } else {
+        navBar.classList.add("hidden");
+        container.innerHTML = filtered.map(q => {
+          const displayNum = ordered.findIndex(item => item.id === q.id) + 1;
+          return buildQuestionCardHtml(q, displayNum);
+        }).join("");
+      }
+    }
+
+    function renderGrids() {
+      const ordered = getOrderedQuestions();
+      const filtered = getFilteredQuestions();
+      const activeQ = state.viewMode === "single" ? filtered[state.currentIndex] : null;
+
+      const html = ordered.map((q, idx) => {
+        const ans = state.answers[q.id];
+        const revealed = isRevealed(q.id);
+        const flagged = !!state.flags[q.id];
+        const isCurrent = activeQ && activeQ.id === q.id;
+
+        let cls = "bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300";
+        if (revealed) {
+          if (ans === q.answer) cls = "bg-emerald-500 text-white border-emerald-600";
+          else if (ans !== undefined) cls = "bg-rose-500 text-white border-rose-600";
+          else cls = "bg-slate-200 text-slate-600 border-slate-300";
+        } else if (ans !== undefined) {
+          cls = "bg-indigo-600 text-white border-indigo-700";
+        }
+
+        const ring = isCurrent ? "ring-2 ring-offset-1 ring-indigo-500 font-extrabold" : "font-semibold";
+        const flagDot = flagged
+          ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>`
+          : "";
+
+        return `
+          <button
+            type="button"
+            data-action="jump-question"
+            data-qid="${q.id}"
+            class="relative h-9 rounded-lg border text-xs transition-all flex items-center justify-center ${cls} ${ring}"
+          >
+            ${idx + 1}
+            ${flagDot}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("desktopGrid").innerHTML = html;
+      document.getElementById("mobileGrid").innerHTML = html;
+    }
+
+    function renderAll() {
+      renderModeButtons();
+      renderStats();
+      renderQuiz();
+      renderGrids();
+      document.getElementById("filterSelect").value = state.filter;
+    }
+
+    // --- Actions ---
+    function selectOption(qId, optIdx) {
+      if (state.submitted) return;
+      if (state.mode === "practice" && state.answers[qId] !== undefined) {
+        // Allow changing answer? In practice mode, locking after reveal prevents accidental overwrites;
+        // let's allow changing only in exam mode.
+        return;
+      }
+      state.answers[qId] = optIdx;
+      saveState();
+      renderAll();
+
+      // Auto-celebrate if all 60 answered in practice mode
+      const stats = computeStats();
+      if (state.mode === "practice" && stats.answered === ORIGINAL_QUESTIONS.length && !state.submitted) {
+        submitQuiz(true);
+      }
+    }
+
+    function toggleFlag(qId) {
+      if (state.flags[qId]) delete state.flags[qId];
+      else state.flags[qId] = true;
+      saveState();
+      renderAll();
+    }
+
+    function jumpToQuestion(qId) {
+      if (state.filter !== "all") {
+        const filtered = getFilteredQuestions();
+        const foundIdx = filtered.findIndex(q => q.id === qId);
+        if (foundIdx === -1) {
+          state.filter = "all";
+        }
+      }
+      const filteredNow = getFilteredQuestions();
+      const idx = filteredNow.findIndex(q => q.id === qId);
+      if (idx !== -1) {
+        state.currentIndex = idx;
+      }
+      renderAll();
+      if (state.viewMode === "list") {
+        const card = document.getElementById(`q-card-${qId}`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      closeMobileDrawer();
+    }
+
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      saveState();
+      renderAll();
+      showToast(newMode === "practice" ? "Đã chuyển sang chế độ Luyện tập (xem đáp án ngay)" : "Đã chuyển sang chế độ Thi thử (chấm điểm khi nộp)");
+    }
+
+    function submitQuiz(auto = false) {
+      const stats = computeStats();
+      const doSubmit = () => {
+        state.submitted = true;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        const pct = Math.round((stats.correct / ORIGINAL_QUESTIONS.length) * 100);
+        if (pct >= 80 && typeof confetti === "function") {
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        }
+        showToast(`Đã chấm bài: Đúng ${stats.correct}/60 câu!`);
+      };
+
+      if (auto || stats.unanswered === 0) {
+        doSubmit();
+      } else {
+        openModal(
+          "Nộp bài & Chấm điểm?",
+          `Bạn còn ${stats.unanswered} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài ngay để xem kết quả và toàn bộ đáp án đúng không?`,
+          "Nộp bài ngay",
+          doSubmit
+        );
+      }
+    }
+
+    function resetQuiz(shouldShuffle = false) {
+      const order = ORIGINAL_QUESTIONS.map(q => q.id);
+      if (shouldShuffle) {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+      }
+      state = {
+        ...state,
+        order,
+        filter: "all",
+        currentIndex: 0,
+        answers: {},
+        flags: {},
+        submitted: false,
+        elapsedSeconds: 0
+      };
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(shouldShuffle ? "Đã trộn ngẫu nhiên 60 câu hỏi!" : "Đã làm mới toàn bộ bài làm!");
+    }
+
+    function openMobileDrawer() {
+      document.getElementById("mobileDrawerOverlay").classList.remove("hidden");
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById("mobileDrawerOverlay").classList.add("hidden");
+    }
+
+    // --- Event Listeners ---
+    document.getElementById("btnModePractice").addEventListener("click", () => setMode("practice"));
+    document.getElementById("btnModeExam").addEventListener("click", () => setMode("exam"));
+    document.getElementById("btnModePracticeMobile").addEventListener("click", () => setMode("practice"));
+    document.getElementById("btnModeExamMobile").addEventListener("click", () => setMode("exam"));
+
+    document.getElementById("btnToggleView").addEventListener("click", () => {
+      state.viewMode = state.viewMode === "single" ? "list" : "single";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      const stats = computeStats();
+      if (stats.answered > 0 && !state.submitted) {
+        openModal(
+          "Trộn đề & Làm lại?",
+          "Trộn lại thứ tự 60 câu hỏi sẽ xóa tiến độ hiện tại để bạn bắt đầu lượt mới. Tiếp tục nhé?",
+          "Trộn đề",
+          () => resetQuiz(true)
+        );
+      } else {
+        resetQuiz(true);
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      openModal(
+        "Làm lại từ đầu?",
+        "Toàn bộ đáp án đã chọn và thời gian hiện tại sẽ được đặt lại về 0.",
+        "Làm lại",
+        () => resetQuiz(false)
+      );
+    });
+
+    document.getElementById("btnRetakeFromBanner").addEventListener("click", () => resetQuiz(false));
+    document.getElementById("btnSubmitExam").addEventListener("click", () => submitQuiz(false));
+    document.getElementById("btnSidebarSubmit").addEventListener("click", () => submitQuiz(false));
+    document.getElementById("btnDrawerSubmit").addEventListener("click", () => {
+      closeMobileDrawer();
+      submitQuiz(false);
+    });
+
+    document.getElementById("btnReviewWrong").addEventListener("click", () => {
+      state.filter = "wrong";
+      state.currentIndex = 0;
+      renderAll();
+    });
+    document.getElementById("btnReviewAll").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById("filterSelect").addEventListener("change", (e) => {
+      state.filter = e.target.value;
+      state.currentIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      if (state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btnOpenDrawer").addEventListener("click", openMobileDrawer);
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeMobileDrawer);
+    document.getElementById("mobileDrawerOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "mobileDrawerOverlay") closeMobileDrawer();
+    });
+
+    document.getElementById("modalCancel").addEventListener("click", closeModal);
+    document.getElementById("modalOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "modalOverlay") closeModal();
+    });
+    document.getElementById("modalConfirm").addEventListener("click", () => {
+      const fn = pendingModalAction;
+      closeModal();
+      if (typeof fn === "function") fn();
+    });
+
+    // Delegated clicks for quiz container & grids
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+      if (action === "select-option") {
+        selectOption(Number(target.dataset.qid), Number(target.dataset.opt));
+      } else if (action === "toggle-flag") {
+        toggleFlag(Number(target.dataset.qid));
+      } else if (action === "jump-question") {
+        jumpToQuestion(Number(target.dataset.qid));
+      } else if (action === "clear-filter") {
+        state.filter = "all";
+        state.currentIndex = 0;
+        renderAll();
+      }
+    });
+
+    // Keyboard shortcuts in single-question mode
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+      if (!document.getElementById("modalOverlay").classList.contains("hidden")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (state.viewMode !== "single") return;
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+
+      if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex--;
+        renderAll();
+      } else if (e.key === "ArrowRight" && state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        renderAll();
+      } else {
+        const keyMap = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        const opt = keyMap[e.key.toLowerCase()];
+        if (opt !== undefined) {
+          selectOption(filtered[state.currentIndex].id, opt);
+        }
+      }
+    });
+
+    // Init
+    loadState();
+    renderAll();
+    startTimer();
+  </script>
+</body>
+</html>
